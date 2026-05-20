@@ -1,8 +1,9 @@
 const axios = require("axios")
 const fs = require("fs")
 const Path = require("node:path");
+const {sleep} = require("./utils");
 const url = "https://api.wynncraft.com/v3/item/database"
-const batch = 20
+const batch = 500
 const cachePath = Path.join(process.cwd(), "generated")
 const itemPath = Path.join(cachePath, "items.json")
 
@@ -15,6 +16,11 @@ async function run() {
 
     for (let i = 2; i < batch && i <= pages; i++) {
         items.push(...(await fetchPage(i)).data.results)
+
+        if (i % 2 === 0) {
+            console.log(`Sleeping with ${items.length} items at ${i} requests.`)
+            await sleep(2400)
+        }
     }
 
     fs.writeFileSync(itemPath, JSON.stringify(items))
@@ -48,3 +54,5 @@ function sortItems() {
 }
 
 sortItems()
+
+module.exports = {cachePath}
