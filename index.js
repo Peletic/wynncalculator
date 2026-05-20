@@ -41,7 +41,7 @@ function sortItems() {
 
     for (const type of Object.keys(types)) {
         for (const subType of Object.keys(types[type])) {
-            fs.mkdirSync(Path.join(cachePath, type), { recursive: true })
+            fs.mkdirSync(Path.join(cachePath, type), {recursive: true})
             fs.writeFileSync(Path.join(cachePath, type, `${subType}.json`), JSON.stringify([...types[type][subType]].sort((a, b) => a.displayName.localeCompare(b.displayName)), null, 4))
         }
     }
